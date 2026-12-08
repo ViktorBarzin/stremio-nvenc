@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #
 # stremio-nvenc — self-hosted Stremio streaming server (bundled Stremio web
 # client + unmodified stremio server.js + nginx single-origin + HTTP basic-auth)
@@ -23,7 +23,7 @@
 # output is platform-independent JS/HTML/CSS and server.js is pure Node run by
 # the glibc `node` in the final stage — neither links musl.
 ############################################################################
-FROM alpine:3.24 AS base
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS base
 
 RUN --mount=type=cache,id=apk-base,target=/var/cache/apk \
   apk update && apk upgrade && apk add --no-cache nodejs npm
@@ -72,7 +72,7 @@ RUN wget $(wget -O- https://raw.githubusercontent.com/Stremio/stremio-shell/mast
 #      .github/workflows/build.yml). The Stremio web client (BRANCH=development)
 #      and server.js are fetched fresh at build time, so a rebuild is the only
 #      thing that updates them; Renovate cannot see those.
-FROM ubuntu:22.04 AS final
+FROM ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb AS final
 
 ARG VERSION=main
 LABEL org.opencontainers.image.source=https://github.com/tsaridas/stremio-docker
