@@ -23,7 +23,7 @@
 # output is platform-independent JS/HTML/CSS and server.js is pure Node run by
 # the glibc `node` in the final stage — neither links musl.
 ############################################################################
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS base
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS base
 
 RUN --mount=type=cache,id=apk-base,target=/var/cache/apk \
   apk update && apk upgrade && apk add --no-cache nodejs npm
