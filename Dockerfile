@@ -72,7 +72,7 @@ RUN wget $(wget -O- https://raw.githubusercontent.com/Stremio/stremio-shell/mast
 #      .github/workflows/build.yml). The Stremio web client (BRANCH=development)
 #      and server.js are fetched fresh at build time, so a rebuild is the only
 #      thing that updates them; Renovate cannot see those.
-FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f AS final
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS final
 
 ARG VERSION=main
 LABEL org.opencontainers.image.source=https://github.com/tsaridas/stremio-docker
