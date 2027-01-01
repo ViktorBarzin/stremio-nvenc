@@ -136,10 +136,12 @@ docker buildx build --platform linux/amd64 -t stremio-nvenc:dev .
 ```
 
 Built in CI by `.github/workflows/build.yml` (off-infra on GitHub Actions per
-ADR-0002) → `ghcr.io/viktorbarzin/stremio-nvenc:<sha8>` + `:latest` (private),
+ADR-0002). Each master build first releases the next `vX.Y.Z` from conventional
+commits, at least a patch, tagged on Forgejo (`ViktorBarzin/actions/release`), then
+pushes `ghcr.io/viktorbarzin/stremio-nvenc:<X.Y.Z>` + `:<sha8>` + `:latest` (private),
 `linux/amd64`, `provenance: false`, keep-10 retention. The workflow's `deploy` job
-is a **stub** pending onboarding (the Woodpecker mirror repo id is not yet known —
-see the TODO in the workflow).
+starts the Woodpecker deploy (repo 312), which sets Deployment `stremio/stremio`
+to `:<X.Y.Z>`.
 
 ## Attribution
 
